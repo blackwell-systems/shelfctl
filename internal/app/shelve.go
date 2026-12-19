@@ -504,7 +504,7 @@ func uploadAsset(cmd *cobra.Command, owner, repo string, releaseID int64, assetN
 		label := fmt.Sprintf("Uploading %s → %s/%s/%s", assetName, owner, repo, releaseTag)
 		if err := tui.ShowProgress(label, size, progressCh); err != nil {
 			// User cancelled - wait for goroutine to exit
-			<-errCh
+			_ = <-errCh
 			return err
 		}
 

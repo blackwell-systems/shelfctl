@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-18
+
+### Changed
+- **HTML index uses more width on large screens:** The layout now scales to 90% of the window, up to 1800px, instead of stopping at 1200px. Smaller windows are unchanged.
+
+### Fixed
+- **HTML index header no longer grows with the number of tags:** The tag filter section is capped at 150px (or 25% of the window height, if smaller) and has its own scrollbar.
+- **Config file could be truncated on save:** The YAML encoder was not closed after writing, so data at the end of the file (such as the last shelf entry) could be silently lost.
+
 ## [0.4.12] - 2026-05-14
 
 ### Added

@@ -89,7 +89,7 @@ Examples:
 					label := fmt.Sprintf("Downloading %s (%s)", b.ID, util.HumanBytes(asset.Size))
 					if err := tui.ShowProgress(label, asset.Size, progressCh); err != nil {
 						// User cancelled - wait for goroutine to exit
-						_ = <-errCh
+						<-errCh
 						return err
 					}
 

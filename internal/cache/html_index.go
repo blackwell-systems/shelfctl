@@ -61,6 +61,7 @@ func (m *Manager) generateHTML(books []IndexBook) string {
             --teal-card: #1c2829;
             --teal-border: #1e3a3c;
             --teal-nav-border: #1b4e50;
+            --layout-width: clamp(1200px, 90vw, 1800px);
         }
         * {
             margin: 0;
@@ -85,7 +86,7 @@ func (m *Manager) generateHTML(books []IndexBook) string {
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
         }
         header {
-            max-width: 1200px;
+            max-width: var(--layout-width);
             margin: 0 auto 20px;
         }
         h1 {
@@ -106,7 +107,7 @@ func (m *Manager) generateHTML(books []IndexBook) string {
             font-size: 0.9rem;
         }
         .controls {
-            max-width: 1200px;
+            max-width: var(--layout-width);
             margin: 0 auto 15px;
             display: flex;
             gap: 15px;
@@ -146,7 +147,7 @@ func (m *Manager) generateHTML(books []IndexBook) string {
             border-color: var(--teal-light);
         }
         .tag-filters {
-            max-width: 1200px;
+            max-width: var(--layout-width);
             margin: 0 auto 20px;
         }
         .content-wrapper {
@@ -161,6 +162,12 @@ func (m *Manager) generateHTML(books []IndexBook) string {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
+            max-height: min(150px, 25vh);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding-right: 8px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--teal) #2a2a2a;
         }
         .tag-filter {
             background: #2a2a2a;
@@ -221,7 +228,7 @@ func (m *Manager) generateHTML(books []IndexBook) string {
             margin-left: 10px;
         }
         .shelf-section {
-            max-width: 1200px;
+            max-width: var(--layout-width);
             margin: 0 auto 40px;
         }
         .shelf-title {
@@ -307,7 +314,7 @@ func (m *Manager) generateHTML(books []IndexBook) string {
             font-size: 1.1rem;
         }
         .uncached-section {
-            max-width: 1200px;
+            max-width: var(--layout-width);
             margin: 0 auto 40px;
         }
         .uncached-title {
